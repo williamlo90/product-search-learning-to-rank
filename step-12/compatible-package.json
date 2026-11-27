@@ -1,0 +1,44 @@
+{
+  "image_id": "sha256:6f1fbaf981bf42abed01540a97a1e08e6c8f2d1905b02b98749277eaf56e3cfe",
+  "context_id": "7a77fd1c7948b24423e7cbbbfe9f06523a2fc783f82a35fd3762bdc7a862f102",
+  "payload_sha256": "10dec8aaa1cdaafc000dd57c6e41d3085992ba69e0b47121292fa2be0f03646c",
+  "identities": {
+    "index_id": "c57cc8528033156884f70f2659c37bbb6e826f2aae1f893006d322574e4984b8",
+    "index_database_sha256": "23b4c5ad9ca98d01f1a21b7bf7c0702655c313c2f6764acf1586efc510784e24",
+    "catalog_run_id": "45e5f2a2ac57e0419330fb3627c200496cdc59ba3956628cf88e95b70be8f0f5",
+    "model_run_id": "colab-7cd47d6e149f",
+    "model_sha256": "9ef057d30b865fd53ea0cc5ee2b137f9cd71149461a40a99f633c1237b3539b7",
+    "model_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+    "model_metrics_sha256": "4707abb14da365a7817174e1e49fb2278f08a3f1108a1ec499bdcc17920167c2",
+    "query_bundle_id": "b4cd7bb0b4d1d6ba10c97cbe0c7ff7d5ffc9c20fd0f11d3b09a9840bb0d241e4",
+    "depth_policy_run_id": "64f6f6fc096f370dc731b4a52d14c94b9c94912637819f3a60c00e45aaf2a702",
+    "source_revision": "7916cdf6ab75a462e77f20ab40428a10923998d5",
+    "selected_epoch": 1,
+    "candidate_cap": 50
+  },
+  "runtime": {
+    "python": "3.13.6",
+    "sqlite": "3.50.4",
+    "unicode": "15.1.0",
+    "sqlite_source_id": "2025-07-30 19:33:53 4d8adfb30e03f9cf27f800a2c1ba3c48fb4ca1b08b0f5ed59a4d5ecbf45e20a3",
+    "sqlite_library_sha256": "5f14717d4bfbd33839df9ce5051b10a8b304b3cf579e10f03dad24b49027ee13"
+  },
+  "accepted_step11": {
+    "run_id": "5396644e8291ff0990d6658594b67499c0626766024e10d509eaf8338b93809c",
+    "directory": "artifacts/esci-local-release/5396644e8291ff0990d6658594b67499c0626766024e10d509eaf8338b93809c",
+    "manifest_sha256": "489aad33b484cade2674e23e6d2632426fd24c3980105df82cb7516d29081b75"
+  },
+  "available_learned_packages": 1,
+  "recovery_scope": "Restore accepted serving configuration and immutable package. No distinct earlier learned model/index revision is available or claimed.",
+  "checkpoint_files_sha256": {
+    "checkpoint/config.json": "c0373c51c1e754c987bf9c5283169843d40af153ab919a4ce2a083eae5c5d764",
+    "checkpoint/model.safetensors": "9ef057d30b865fd53ea0cc5ee2b137f9cd71149461a40a99f633c1237b3539b7",
+    "checkpoint/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "checkpoint/tokenizer.json": "41b9d12a4c559e4098f30173bc0f76d092c43d7b1f873e7027da45a256f30f87",
+    "checkpoint/tokenizer_config.json": "e711904cac23112776b678356ccf702cf934babaa01125f698ac43bf9ad38e73",
+    "checkpoint/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "test_predictions.parquet": "07fd3ba2fed99ecb873e19dc2d1501d1bce6aeef17759ca59f0e9b4df9737c00"
+  },
+  "index_manifest_sha256": "9f5e32a07348ff72a6d3b5ba5a7f8e79f90bc9f9e6994fd7c40e70585a20e535",
+  "retrieval_policy_sha256": "092162beb90c5c2cfac29de47e76bd3d6fdac981b031ec90c0482f96b2c93918"
+}

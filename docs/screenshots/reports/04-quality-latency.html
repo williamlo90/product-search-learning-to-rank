@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Candidate-depth trade-off</title><style>
+      *{box-sizing:border-box}body{margin:0;background:white;color:#171717;font:16px/1.5 Arial,sans-serif}main{padding:32px;width:1280px}h1{font-size:28px;line-height:1.2;margin:0 0 10px}h2{font-size:14px;color:#525252;margin:0 0 12px}p{margin:0 0 16px}.project{font-size:14px;color:#525252}section{border-top:1px solid #ddd;padding-top:18px;margin-top:20px}pre{font:15px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}table{border-collapse:collapse;max-width:100%;font-size:15px;margin:10px 0 16px}th,td{padding:8px 12px;border:1px solid #ddd;text-align:left;overflow-wrap:anywhere}th{background:#f4f4f4}img{display:block;max-width:100%;height:auto;margin:12px 0}footer{margin-top:24px;padding-top:16px;border-top:1px solid #ddd;font-size:13px;color:#525252;overflow-wrap:anywhere}
+      </style></head><body><main><header><p class="project">Project 1 - Product Search &amp; Ranking</p><h1>Candidate-depth trade-off</h1><p>Quality on all test queries; each CPU latency p95 uses a separate 720-request timing sample.</p></header><section><h2>Saved output · cell 3</h2><pre tabindex="0" role="region" aria-label="Saved notebook output"><code>CPU FP32 · 4 threads · Intel64 Family 6 Model 186 Stepping 2, GenuineIntel
+Maximum batch/request score difference: 1.2e-07
+Frozen caps: [10, 20, 50]
+</code></pre></section>
+<section><h2>Saved output · cell 7</h2><pre tabindex="0" role="region" aria-label="Saved notebook output"><code> depth  quality_queries  ndcg_at_10  exact_recall_at_10    p95_ms  mean_model_pairs  max_model_pairs
+     0             8956    0.690681            0.658359  2.626355          0.000000                0
+    10             8956    0.702970            0.658359 15.238430          9.987500               10
+    20             8956    0.715481            0.677010 19.099345         16.833333               20
+    50             8956    0.717992            0.678971 27.229175         21.116667               41
+Each p95 uses 720 timed requests; per-query score batches contain at most the available candidates.
+</code></pre></section><footer>Source: 07-depth-analysis.ipynb · saved output cells 3, 7 (zero-based). Rendered from retained notebook outputs; no model execution.</footer></main></body></html>

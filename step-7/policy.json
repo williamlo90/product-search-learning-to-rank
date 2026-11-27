@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "depths": [10, 20, 50],
+  "model": "Step 4 checkpoint, validation-selected epoch 1",
+  "selection": "Highest full-validation macro nDCG@10; exact ties prefer smaller depth. No latency threshold and no test tuning.",
+  "quality": "All validation and official test queries. Step 6 CPU scores reused for test, since pairwise scores do not depend on candidate depth. Rescore full validation with the same CPU FP32 checkpoint.",
+  "slices": {
+    "literal": "At least one provided title contains every distinct lowercase Unicode query token. Mechanical coverage proxy, not relevance.",
+    "attribute": "Query has a whole-token color/material/attribute from the frozen vocabulary. Mechanical cue proxy.",
+    "attribute_terms": ["red", "blue", "black", "white", "green", "gray", "grey", "yellow", "pink", "purple", "orange", "brown", "gold", "silver", "cotton", "leather", "metal", "steel", "wood", "wooden", "plastic", "waterproof", "without", "inch", "inches", "mm", "gb", "liter"],
+    "synonym_opportunity": "A query contains one family term and at least one title contains the alternate term but omits the query-side term. Bidirectional frozen regex families. Textual opportunity only; do not infer semantic relevance or correctness.",
+    "synonym_families": [["sofas?", "couch(?:es)?"], ["sneakers?", "tennis shoes?"], ["tv", "televisions?"]],
+    "overlap": "Slices overlap. Every query also appears in the full-population report.",
+    "origin": "Vocabulary and synonym families selected by score-blind inspection of train queries and titles; train examples recorded separately. No labels or scores used to assign slices.",
+    "manual_audit": "Inspect the lowest query-ID opportunity per family in validation and test, excluding outcomes; record a human text assessment before opening metrics."
+  },
+  "timing": {
+    "device": "CPU",
+    "precision": "FP32, no autocast",
+    "threads": 4,
+    "interop_threads": 1,
+    "concurrency": 1,
+    "batch": "One query per request; all min(depth,candidate_count) pairs in one model batch",
+    "max_length": 64,
+    "validation_queries": 120,
+    "test_queries": 240,
+    "selection": "Lowest SHA-256(salt + LF + split + LF + query_id), independent of labels/scores/latency",
+    "salt": "esci-depth-latency-v1",
+    "warmup_requests_per_depth": 12,
+    "repeats": 3,
+    "depth_order": "Rotate [0,10,20,50] by query position and repeat",
+    "scope": "Warm in-memory judged-candidate replay; includes title BM25 scoring, sorting, pair tokenization, CPU inference and final ordering. Excludes loading checkpoint/statistics/data, network, catalog retrieval, API and metrics.",
+    "percentile": "numpy.percentile(samples,95,method='linear'), pooled requests"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "step9": {
+    "run_id": "480a0ab958be4a45098ca8344386e95f59d8f2366bf4cd00541aa27cdd82e259",
+    "directory": "artifacts/esci-local-app/480a0ab958be4a45098ca8344386e95f59d8f2366bf4cd00541aa27cdd82e259",
+    "manifest_sha256": "8299bb6a49395a39ca093b1b6fe1115df446d4ac04e48bf6cf9a4b7cc44e7f39"
+  },
+  "source_sha256": {
+    "search_api.py": "e842daad7ed31774afaa928932bbc6042a9bff4f049d6ee368b1af18ce4b8a99",
+    "catalog_retrieval.py": "d3e1c9c9ac0b3adc66b80b3c1608a78e1ab9759149dc3b20221108ef63b0c0fa",
+    "esci_bm25.py": "c6e5d3d82df68607145b66736f01e4c03a833d232f79bd80e847ccb41fc1b620",
+    "esci_experiment.py": "ec7f1c0f20ddf635cbaf3134b70c795d4dde255ec467f70e5b478e8c2c73a680",
+    "step-8/policy.json": "092162beb90c5c2cfac29de47e76bd3d6fdac981b031ec90c0482f96b2c93918",
+    "step-9/examples.json": "e8f6f35f151225b7b4b4479568f78ac30e3b3f99d3dfd44f75bdc31678ba3d5c",
+    "step-9/web/app.js": "a84aa366834dfd53830e83d700ae95d9522defececa8c05364367e587c5a625d",
+    "step-9/web/geist.woff2": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1",
+    "step-9/web/index.html": "6e9646fb0abb713cc2d2893d31f92564255095d7911c11a2ba67a81bdf63dc29",
+    "step-9/web/OFL.txt": "1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f",
+    "step-9/web/style.css": "2e6c198fd05cef84f8b607cfe4596b786464fbc8ec442597252ded39ff94d692"
+  },
+  "artifact_sha256": {
+    "esci-catalog-index/c57cc8528033156884f70f2659c37bbb6e826f2aae1f893006d322574e4984b8/index.json": "9f5e32a07348ff72a6d3b5ba5a7f8e79f90bc9f9e6994fd7c40e70585a20e535",
+    "esci-catalog-index/c57cc8528033156884f70f2659c37bbb6e826f2aae1f893006d322574e4984b8/catalog.sqlite": "23b4c5ad9ca98d01f1a21b7bf7c0702655c313c2f6764acf1586efc510784e24",
+    "esci-catalog-retrieval/45e5f2a2ac57e0419330fb3627c200496cdc59ba3956628cf88e95b70be8f0f5/report.json": "02915552c47ecef4bb71b8fe50444638f150eee16ce9a250349ba4e9740109c4",
+    "esci-catalog-retrieval/45e5f2a2ac57e0419330fb3627c200496cdc59ba3956628cf88e95b70be8f0f5/qrels.parquet": "768e141adc22bdbaae62548c90c763cf780a551a1828ffb2ecc9d058654af458",
+    "esci-catalog-retrieval/45e5f2a2ac57e0419330fb3627c200496cdc59ba3956628cf88e95b70be8f0f5/query_coverage.parquet": "6c79d0e2bc6235667d2f9825bbde359de53101dc0f3007cbc08f1dd8b0a88a84",
+    "esci-catalog-retrieval/45e5f2a2ac57e0419330fb3627c200496cdc59ba3956628cf88e95b70be8f0f5/query_recall.parquet": "aee052bb86d64ecab4d517190fbe8334471f98e88c74d60b532516a6771d2596",
+    "esci-catalog-retrieval/45e5f2a2ac57e0419330fb3627c200496cdc59ba3956628cf88e95b70be8f0f5/retrieved.parquet": "08a976c45a98f8675cde2df00065942cdc07facdb57968d95cd207a0c7c06dd4",
+    "esci-reranker/colab-7cd47d6e149f/metrics.json": "4707abb14da365a7817174e1e49fb2278f08a3f1108a1ec499bdcc17920167c2",
+    "esci-reranker/colab-7cd47d6e149f/checkpoint/config.json": "c0373c51c1e754c987bf9c5283169843d40af153ab919a4ce2a083eae5c5d764",
+    "esci-reranker/colab-7cd47d6e149f/checkpoint/model.safetensors": "9ef057d30b865fd53ea0cc5ee2b137f9cd71149461a40a99f633c1237b3539b7",
+    "esci-reranker/colab-7cd47d6e149f/checkpoint/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "esci-reranker/colab-7cd47d6e149f/checkpoint/tokenizer.json": "41b9d12a4c559e4098f30173bc0f76d092c43d7b1f873e7027da45a256f30f87",
+    "esci-reranker/colab-7cd47d6e149f/checkpoint/tokenizer_config.json": "e711904cac23112776b678356ccf702cf934babaa01125f698ac43bf9ad38e73",
+    "esci-reranker/colab-7cd47d6e149f/checkpoint/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "esci-reranker/colab-7cd47d6e149f/test_predictions.parquet": "07fd3ba2fed99ecb873e19dc2d1501d1bce6aeef17759ca59f0e9b4df9737c00",
+    "esci-us-task1/b4cd7bb0b4d1d6ba10c97cbe0c7ff7d5ffc9c20fd0f11d3b09a9840bb0d241e4/manifest.json": "5e7ff79890da08e6a21f9e40121b338cb039241669e79fb7d17bec29000121f7",
+    "esci-us-task1/b4cd7bb0b4d1d6ba10c97cbe0c7ff7d5ffc9c20fd0f11d3b09a9840bb0d241e4/query_splits.parquet": "32ab670dd91f767c0f2bb9955d86e5b05cc460ed2234644bbbcdfc29a1ff6578",
+    "esci-us-task1/b4cd7bb0b4d1d6ba10c97cbe0c7ff7d5ffc9c20fd0f11d3b09a9840bb0d241e4/candidates.parquet": "805086f4c913ade4e987a1a8e0b4d2a9e0afdfafa116761203f6033bf90ad746",
+    "esci-depth-analysis/64f6f6fc096f370dc731b4a52d14c94b9c94912637819f3a60c00e45aaf2a702/report.json": "3387860702e302f701fc61d176179155dd55003baa5aa0405304134f8909900f"
+  },
+  "reference_sha256": "d4973a048baecd2f851bf8dfd4bfeb295f7d45fce85067e5a786168376a67cb5",
+  "identities": {
+    "index_id": "c57cc8528033156884f70f2659c37bbb6e826f2aae1f893006d322574e4984b8",
+    "index_database_sha256": "23b4c5ad9ca98d01f1a21b7bf7c0702655c313c2f6764acf1586efc510784e24",
+    "catalog_run_id": "45e5f2a2ac57e0419330fb3627c200496cdc59ba3956628cf88e95b70be8f0f5",
+    "model_run_id": "colab-7cd47d6e149f",
+    "model_sha256": "9ef057d30b865fd53ea0cc5ee2b137f9cd71149461a40a99f633c1237b3539b7",
+    "model_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+    "model_metrics_sha256": "4707abb14da365a7817174e1e49fb2278f08a3f1108a1ec499bdcc17920167c2",
+    "query_bundle_id": "b4cd7bb0b4d1d6ba10c97cbe0c7ff7d5ffc9c20fd0f11d3b09a9840bb0d241e4",
+    "depth_policy_run_id": "64f6f6fc096f370dc731b4a52d14c94b9c94912637819f3a60c00e45aaf2a702",
+    "source_revision": "7916cdf6ab75a462e77f20ab40428a10923998d5",
+    "selected_epoch": 1,
+    "candidate_cap": 50
+  },
+  "tolerance": {
+    "bm25_atol": 1e-12,
+    "reranker_atol": 1e-06,
+    "reranker_rtol": 1e-05
+  },
+  "catalog_products": 1215854
+}

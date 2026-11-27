@@ -1,0 +1,50 @@
+name: Project 1 source and local staging gates
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      real_staging:
+        description: Run real catalog/model gate on a provisioned self-hosted runner
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  controlled:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PROJECT_DIR: ${{ vars.PROJECT1_DIR || '.' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Source and controlled contracts (no model assets)
+        run: python3 "$PROJECT_DIR/step-10/test_controlled.py"
+  real-staging:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.real_staging }}
+    needs: controlled
+    timeout-minutes: 30
+    concurrency:
+      group: project1-local-staging
+      cancel-in-progress: false
+    runs-on: ${{ fromJSON(vars.PROJECT1_STAGING_LABELS || '["self-hosted","linux","x64","project1-staging"]') }}
+    env:
+      PROJECT_DIR: ${{ vars.PROJECT1_DIR || '.' }}
+      ASSET_ROOT: ${{ vars.PROJECT1_ASSET_ROOT }}
+      RUNTIME_ROOT: ${{ vars.PROJECT1_RUNTIME_ROOT }}
+      STAGING_PORT: ${{ vars.PROJECT1_STAGING_PORT || '18761' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Require provisioned real inputs
+        shell: bash
+        run: |
+          test -d "$ASSET_ROOT"
+          test -d "$RUNTIME_ROOT"
+      - name: Controlled checks
+        run: python3 "$PROJECT_DIR/step-10/test_controlled.py"
+      - name: Verify and prepare exact catalog/model package
+        run: python3 "$PROJECT_DIR/step-10/pipeline.py" prepare --asset-root "$ASSET_ROOT" --runtime-root "$RUNTIME_ROOT"
+      - name: Build and run real loopback staging gate
+        run: python3 "$PROJECT_DIR/step-10/pipeline.py" stage --port "$STAGING_PORT"
+      - name: Seal actual saved evidence
+        run: python3 "$PROJECT_DIR/step-10/pipeline.py" seal

@@ -1,0 +1,5 @@
+[
+  {"query_id":7770,"product_id":"B07L9TGGR6","query":"albany park sofa","title":"CosmoLiving Strummer Modern Reversible Sectional Couch Upholstered in Green Velvet Fabric with Floating Ottoman","reason":"Sofa and couch denote seating here; brand/product intent is not established by the term substitution.","review":"text substitution plausible; relevance unassessed"},
+  {"query_id":16479,"product_id":"B07D9M1D6J","query":"black dress sneakers","title":"adidas mens Advantage Tennis Shoe, Black/Black/Grey, 10.5 US","reason":"Sneakers and tennis shoe refer to footwear; dress styling remains an independent constraint.","review":"text substitution plausible; relevance unassessed"},
+  {"query_id":50484,"product_id":"B081S972VP","query":"high definition tv","title":"Furrion Aurora - Partial Sun Series 49-Inch Weatherproof 4K Ultra-High Definition LED Outdoor Television with Auto-Brightness Control for Outdoor Entertainment - FDUP49CBR","reason":"TV and television are synonymous in this electronics context.","review":"text substitution plausible; relevance unassessed"}
+]

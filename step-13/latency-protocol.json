@@ -1,0 +1,23 @@
+{
+  "parent_quality_plan_sha256": "d4250b2070785ab9dd15d48edce1717d7f17f301b97ee1fedc00ccad58f615ac",
+  "fixed_order": [
+    "validation:dense_cpu",
+    "validation:dense_cuda",
+    "test:dense_cpu",
+    "test:dense_cuda",
+    "validation:bm25_cpu",
+    "test:bm25_cpu"
+  ],
+  "order_scope": "Separate device-labelled phases; no method-alternation claim. Run experiment.py latency first, then bm25_latency.py.",
+  "query_sample": "64 smallest SHA256(p1-step13-latency:<split>:<query_id>) per split, metadata-only selection; identical roster for all profiles.",
+  "warmup": 2,
+  "concurrency": 1,
+  "k_and_max_length": "Use sealed validation selection only.",
+  "hardware": {
+    "dense_cpu": "Existing CUDA runtime Torch2.7.1 CPU FP32,4threads, same stored full-catalog vectors",
+    "dense_cuda": "Existing RTX4050 CUDA FP32 with explicit synchronization around encoding and exact search",
+    "bm25_cpu": "Original native Python3.13.6 SQLite3.50.4 Unicode15.1 runtime, unchanged frozen scorer"
+  },
+  "load_scope": "Already loaded models/indices; each timed dense request includes fresh query encoding plus full-corpus cosine scan/topK. BM25 includes query normalization/posting accumulation/topK. Excludes product encoding,index/model load and hash verification.",
+  "percentile": "Nearest-rankp95 over64 one-query observations; do not pool profiles or historical timing runs."
+}

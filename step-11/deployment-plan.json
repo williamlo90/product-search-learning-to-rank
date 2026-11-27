@@ -1,0 +1,35 @@
+{
+  "scope": "Local-only release deployment of the exact accepted image; no rebuild, registry push, cloud resource or public endpoint.",
+  "parent_step10": {
+    "run_id": "68abe0fbb27a236938bee851f27962eeb79e166eedd992d9822c36bad9b2a516",
+    "directory": "artifacts/esci-container-staging/68abe0fbb27a236938bee851f27962eeb79e166eedd992d9822c36bad9b2a516",
+    "manifest_sha256": "862cb41190e542090ab4cc7b68b89d29e9013cb650282f6d753a9423dd3f207f"
+  },
+  "image_id": "sha256:6f1fbaf981bf42abed01540a97a1e08e6c8f2d1905b02b98749277eaf56e3cfe",
+  "context_id": "7a77fd1c7948b24423e7cbbbfe9f06523a2fc783f82a35fd3762bdc7a862f102",
+  "payload_sha256": "10dec8aaa1cdaafc000dd57c6e41d3085992ba69e0b47121292fa2be0f03646c",
+  "roles": {
+    "stage": {
+      "container": "project1-step10-7a77fd1c7948",
+      "container_id": "27efb6a18597a34e5d09e04308948e325cefb95b338c54c3184de31fe9a4da88",
+      "url": "http://127.0.0.1:18761",
+      "port": 18761,
+      "network": "project1-step10-7a77fd1c7948-net"
+    },
+    "release": {
+      "container": "project1-step11-release-6f1fbaf981bf",
+      "url": "http://127.0.0.1:18762",
+      "port": 18762,
+      "network": "project1-step11-release-net"
+    }
+  },
+  "limits": {
+    "memory_bytes": 2147483648,
+    "nano_cpus": 2000000000,
+    "pids_limit": 128,
+    "tmpfs": "/tmp:rw,noexec,nosuid,size=134217728"
+  },
+  "lifecycle": "Explicit start, verify both roles, native Enter/mobile browser, release stop/start persistence smoke, stop both owned containers; retain image/containers/networks.",
+  "comparison": "Reuse accepted Step10 prospective numerical-neighbor contract against Windows references; require exact semantic responses between same-image stage and release.",
+  "step10_contract_sha256": "d81323d3c9d588e5d8a86f8b42f1b3dc4f2c541897fa05aa653c53d3c312ade2"
+}

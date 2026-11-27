@@ -1,0 +1,49 @@
+{
+  "schema": "portfolio-screenshots-v1",
+  "project": "Project 1 - Product Search & Ranking",
+  "capture": "Stored application captures and real saved notebook outputs; no training or inference is executed.",
+  "screenshots": [
+    {
+      "file": "01-search-desktop.png",
+      "title": "Search comparison",
+      "source": "artifacts/esci-local-release/5396644e8291ff0990d6658594b67499c0626766024e10d509eaf8338b93809c/browser/release-desktop.png",
+      "caption": "Recorded local release: BM25 and neural reranking in the same search interface."
+    },
+    {
+      "file": "02-search-mobile.png",
+      "title": "Mobile search",
+      "source": "artifacts/esci-local-release/5396644e8291ff0990d6658594b67499c0626766024e10d509eaf8338b93809c/browser/release-mobile.png",
+      "caption": "The same local search workflow at a mobile viewport."
+    },
+    {
+      "file": "03-ranking-quality.png",
+      "title": "Held-out ranking quality",
+      "source": "06-test-reproduction.ipynb",
+      "cells": [
+        4,
+        6
+      ],
+      "caption": "Full judged-candidate evaluation: 8,956 test queries; 181,701 query–product pairs."
+    },
+    {
+      "file": "04-quality-latency.png",
+      "title": "Candidate-depth trade-off",
+      "source": "07-depth-analysis.ipynb",
+      "cells": [
+        3,
+        7
+      ],
+      "caption": "Quality on all test queries; each CPU latency p95 uses a separate 720-request timing sample."
+    },
+    {
+      "file": "05-monitoring-recovery.png",
+      "title": "Monitoring and recovery",
+      "source": "12-local-monitoring.ipynb",
+      "cells": [
+        4,
+        6
+      ],
+      "caption": "Saved bounded local HTTP window and compatible serving-configuration recovery; no learned-version rollback claim."
+    }
+  ]
+}

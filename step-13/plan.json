@@ -1,0 +1,106 @@
+{
+  "scope": "Frozen pretrained shared-weight bi-encoder baseline on the full accepted US catalog, compared with frozen full-catalog BM25 on all official validation/test queries. No ESCI training or ANN.",
+  "parent_step12": {
+    "run_id": "6e0749944a4b3a69ba784ad8224e743c5c7ea08fed48a78c9060c64fb826d709",
+    "directory": "artifacts/esci-local-monitoring/6e0749944a4b3a69ba784ad8224e743c5c7ea08fed48a78c9060c64fb826d709",
+    "manifest_sha256": "4d8c984d655e315aaaab7de3d98aec2d26a62aa5cfde2ebe212ef7442ff0cfa8"
+  },
+  "encoder": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+    "files_sha256": {
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "config_sentence_transformers.json": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "README.md": "7dfc82496ec33f906b5b0d6750c1e2397da6530c74d1ae3568c55bc2739125e7",
+      "sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+    },
+    "dimension": 384,
+    "pooling": "Attention-mask mean over last hidden states including model special tokens, then L2 normalize; model-card default.",
+    "training_status": "Frozen generic contrastively pretrained sentence encoder; no training on ESCI in this step.",
+    "provenance": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+  },
+  "catalog": {
+    "size": 1215854,
+    "roster": "All accepted US catalog products, ordered by frozen docid (ascending product_id); no query/judgment-driven filtering.",
+    "index_id": "c57cc8528033156884f70f2659c37bbb6e826f2aae1f893006d322574e4984b8",
+    "database_sha256": "23b4c5ad9ca98d01f1a21b7bf7c0702655c313c2f6764acf1586efc510784e24"
+  },
+  "inputs": {
+    "bundle_id": "b4cd7bb0b4d1d6ba10c97cbe0c7ff7d5ffc9c20fd0f11d3b09a9840bb0d241e4",
+    "catalog_retrieval_run": "45e5f2a2ac57e0419330fb3627c200496cdc59ba3956628cf88e95b70be8f0f5"
+  },
+  "queries": {
+    "validation": "All2089 official prepared validation queries, no positive-coverage filtering",
+    "test": "All8956 official prepared test queries, no positive-coverage filtering"
+  },
+  "validation": {
+    "max_lengths": [
+      64,
+      128
+    ],
+    "k_values": [
+      10,
+      20,
+      50
+    ],
+    "length_selection": "Highest macro known E/S Recall@50 on validation; numerical ties within1e-12 prefer shorter length.",
+    "k_selection": "Smallest K in10/20/50 retaining at least95% of selected-length validation E/S macro Recall@50; ifallzero choose10.",
+    "frozen_before_test": true
+  },
+  "retrieval": {
+    "dense": "Exhaustive normalized FP32 matrix dot product, no ANN; descending cosine, product_id ascending tie-break",
+    "bm25": "Reuse accepted Step8 full-catalog BM25 top50 outputs on the exact corpus/query roster; recheck score-blind latency sample outputs with direct frozen retrieval.",
+    "query_batch": 16,
+    "encoding_batch": 64,
+    "device": "CUDA FP32 frozen inference on existing RTX4050, Torch2.7.1+cu126; model-card pooling and normalize.",
+    "torch_threads": 4,
+    "interop_threads": 1,
+    "blas_threads": 4,
+    "reuse": "Compare actual unpadded input_ids, attention_mask and token_type_ids for both lengths. Reuse only identical sequences; independently reencode a short-title sample with FP32 absolute tolerance2e-6.",
+    "precision": "Torch2.7.1 CUDA float32 inference, no AMP, default TF32 flag recorded; normalized384D FP32 stored vectors and exhaustive FP32 scores."
+  },
+  "metrics": {
+    "relevance": {
+      "exact": [
+        "E"
+      ],
+      "exact_or_substitute": [
+        "E",
+        "S"
+      ]
+    },
+    "primary": "Known-relevant Recall@10/20/50: full known-positive denominator, including positives outside bounded catalog. Macro excludes only no-known-positive queries for that definition; report their counts.",
+    "coverage": "Indexed-known-positive fraction and query availability; returned judged/unjudged counts; conditional indexed-positive recall secondary, never precision or catalog NDCG."
+  },
+  "latency": {
+    "queries_per_split": 64,
+    "sample": "Smallest SHA256(p1-step13-latency:<split>:<query_id>), label/score blind",
+    "order": "Separate device-labelled phases on the same64 score-blind queries/split: frozen BM25CPU native3.13; denseCPU and denseCUDA in inference runtime. Compare only with stated hardware/load scopes.",
+    "warmup_queries": 2,
+    "dense": "Fresh one-query encoding plus exhaustive in-memory search/topK, selected length/K. CPU and CUDA reported separately; startup/product encoding/index load excluded.",
+    "bm25": "One-query normalization/sparse accumulation/topK on same bounded corpus",
+    "percentile": "nearest-rankp95; single-requestCPU measurements, not throughput capacity",
+    "profiles": [
+      "bm25_cpu",
+      "dense_cpu",
+      "dense_cuda"
+    ]
+  },
+  "pilot": {
+    "encoding_report_sha256": "25868b9fa66c334bf04f17119fcde708b3de4138528c31d99579205a700f3e8e",
+    "search_report_sha256": "ee074f6da9a76722b0d2c4ab19fb75b984ef3fe0ddb0ded31a35c4f48eabb1be",
+    "cuda_report_sha256": "23d807b5fe84eb3be05dbc1fc231804fb6da37b684f56a814af624a20a1b358d"
+  },
+  "limitations": [
+    "Frozen generic sentence encoder is not ESCI contrastively fine-tuned.",
+    "Known-relevant recall is limited by incomplete judgments; unjudged items remain unknown.",
+    "CUDA dense and CPU BM25 hardware scopes differ; also report CPU dense for a same-device reference."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "scope": "Bounded local probe traffic only; not production telemetry or a load benchmark. No model/index/image/source change.",
+  "compatible_package_sha256": "028cfb45d061f5748e7eccacb99b88bbd8f22e4f12cda510e3d3b4632771e005",
+  "url": "http://127.0.0.1:18763",
+  "port": 18763,
+  "network": "project1-step12-net",
+  "containers": {
+    "probe": "project1-step12-probe",
+    "fault": "project1-step12-config-fault",
+    "recovery": "project1-step12-recovery"
+  },
+  "limits": {
+    "memory_bytes": 2147483648,
+    "nano_cpus": 2000000000,
+    "pids_limit": 128
+  },
+  "window": {
+    "kind": "fixed-count window bounded by deadline; startup and warmup excluded",
+    "cycles": 8,
+    "queries": [
+      "wireless headphones",
+      "4exls",
+      "!qscreen fence without holes",
+      "(hue2 lighting controller not included)"
+    ],
+    "modes": [
+      "bm25",
+      "reranker"
+    ],
+    "attempts": 64,
+    "concurrency": 1,
+    "idle_between_requests_seconds": 0.1,
+    "request_timeout_seconds": 5,
+    "maximum_window_seconds": 60,
+    "warmup_requests": 2
+  },
+  "metrics": {
+    "service_error_rate": "HTTP 5xx or transport failures / all operational attempts",
+    "client_error_rate": "HTTP 4xx / all operational attempts",
+    "stage_denominator": "Successful operational HTTP200 responses with valid timing fields only",
+    "rerank_denominator": "Successful operational responses with request_model_batch>0; excludes BM25-only and empty-head requests",
+    "percentile": "nearest-rank p95: sorted values[ceil(0.95*n)-1]",
+    "empty_results": "Report separately; deliberately mixed query fixture, no quality or demand estimate",
+    "minimum_count_per_rate_or_percentile": 20,
+    "unevaluable": "No percentile or rate alert decision below20 samples; emit unevaluable rather than a pass. Any observed invalid timing/contract response is a check failure."
+  },
+  "thresholds": {
+    "service_error_rate_max": 0.05,
+    "client_error_rate_max": 0,
+    "retrieval_p95_ms_max": 250,
+    "rerank_p95_ms_max": 500,
+    "queue_p95_ms_max": 250,
+    "server_total_p95_ms_max": 1000,
+    "client_round_trip_p95_ms_max": 2000
+  },
+  "controls": {
+    "http": [
+      "blank query ->422",
+      "257 characters ->422",
+      "invalid mode ->422"
+    ],
+    "serving_fault": "Explicit injected invalid entrypoint exits1; ordinary operational traffic is already complete.",
+    "recovery": "Stop probe, inject failed serving configuration using same image, restore accepted image default entrypoint in new owned recovery container at same loopback port; verify exact pre-fault semantic outputs and package identities.",
+    "final_state": "All owned Step12 containers stopped, images/containers/network retained; prior native8761 untouched."
+  },
+  "frozen_contract_sha256": "d81323d3c9d588e5d8a86f8b42f1b3dc4f2c541897fa05aa653c53d3c312ade2"
+}

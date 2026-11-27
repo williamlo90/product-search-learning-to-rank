@@ -1,0 +1,77 @@
+{
+  "schema": "portfolio-screenshot-evidence-v1",
+  "project": "Project 1 - Product Search & Ranking",
+  "rendered_at": "2026-11-19T18:15:30.649Z",
+  "model_executions": 0,
+  "screenshots": [
+    {
+      "file": "01-search-desktop.png",
+      "title": "Search comparison",
+      "source": "artifacts/esci-local-release/5396644e8291ff0990d6658594b67499c0626766024e10d509eaf8338b93809c/browser/release-desktop.png",
+      "caption": "Recorded local release: BM25 and neural reranking in the same search interface.",
+      "kind": "recorded-application-capture",
+      "sha256": "03c60c9c7a484228f8538f31a8f3200e85aae1becefa6a35efac7b472e31ef29",
+      "source_sha256": "03c60c9c7a484228f8538f31a8f3200e85aae1becefa6a35efac7b472e31ef29"
+    },
+    {
+      "file": "02-search-mobile.png",
+      "title": "Mobile search",
+      "source": "artifacts/esci-local-release/5396644e8291ff0990d6658594b67499c0626766024e10d509eaf8338b93809c/browser/release-mobile.png",
+      "caption": "The same local search workflow at a mobile viewport.",
+      "kind": "recorded-application-capture",
+      "sha256": "9e454948967539d81376cc42966e1e91fe6e160541522420807ad91b49d7ed52",
+      "source_sha256": "9e454948967539d81376cc42966e1e91fe6e160541522420807ad91b49d7ed52"
+    },
+    {
+      "file": "03-ranking-quality.png",
+      "title": "Held-out ranking quality",
+      "source": "06-test-reproduction.ipynb",
+      "cells": [
+        4,
+        6
+      ],
+      "caption": "Full judged-candidate evaluation: 8,956 test queries; 181,701 query–product pairs.",
+      "kind": "saved-notebook-output",
+      "sha256": "47443a0a8ed57296dcac35cc5ec335d4a5869a82327e003ba8ebb2b1d2403d5b",
+      "source_sha256": "13ff9882b9d7b89d0653bf3abf8faf8211af1a1030cfed7bc5d51eddec2ece91",
+      "report": "reports/03-ranking-quality.html",
+      "report_sha256": "06a3d961b6617adcb8a49b6e233fb372649cbb08d24ce77f8191c579e56a0bba",
+      "width": 1280,
+      "height": 536
+    },
+    {
+      "file": "04-quality-latency.png",
+      "title": "Candidate-depth trade-off",
+      "source": "07-depth-analysis.ipynb",
+      "cells": [
+        3,
+        7
+      ],
+      "caption": "Quality on all test queries; each CPU latency p95 uses a separate 720-request timing sample.",
+      "kind": "saved-notebook-output",
+      "sha256": "f55ac18edf882a79e33ec767d2e7e43180d8e1ae2568ca9e42d272ae694b7d44",
+      "source_sha256": "41456bd9d3f273741759e70e804bc07154c2420b78b561e30b0e169864eff379",
+      "report": "reports/04-quality-latency.html",
+      "report_sha256": "d2ec84f08bae3752fdf1a588a5fea190dbff529ef8b6ae51fbc80729fc9a3c96",
+      "width": 1280,
+      "height": 583
+    },
+    {
+      "file": "05-monitoring-recovery.png",
+      "title": "Monitoring and recovery",
+      "source": "12-local-monitoring.ipynb",
+      "cells": [
+        4,
+        6
+      ],
+      "caption": "Saved bounded local HTTP window and compatible serving-configuration recovery; no learned-version rollback claim.",
+      "kind": "saved-notebook-output",
+      "sha256": "15f227e1f6e29a814fd38065c6735b238878fd162666c42324e9222e90a7bc89",
+      "source_sha256": "2b963c31a83dab41b66455c421a8c6dc64eae8f4cf71d0ecbc1be8203031798a",
+      "report": "reports/05-monitoring-recovery.html",
+      "report_sha256": "c0f382587d800a4b507f197a3b27b12c178deff699c086e6d68f1e70282827e5",
+      "width": 1280,
+      "height": 1152
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "catalog_products": 1215854,
+  "held_out_queries": 8956,
+  "judged_pairs": 181701,
+  "ndcg_at_10": {
+    "bm25": 0.6907,
+    "reranker": 0.718
+  },
+  "scope": "Held-out judged-candidate ranking; catalog retrieval is evaluated separately."
+}

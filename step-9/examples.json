@@ -1,0 +1,32 @@
+{
+  "examples": [
+    {
+      "kind": "empty_retrieval",
+      "label": "No catalog matches",
+      "query": "4exls",
+      "query_id": 4321,
+      "split": "test",
+      "note": "This frozen query returns no products from the catalog index; neither ranking has candidates."
+    },
+    {
+      "kind": "retrieval_miss",
+      "label": "Known exact products missed",
+      "query": "!qscreen fence without holes",
+      "query_id": 2,
+      "split": "test",
+      "known_exact_products": 10,
+      "note": "None of 10 known exact products enters the head of 50. Reranking cannot recover products outside that head; unjudged results remain unknown."
+    },
+    {
+      "kind": "reranking_regression",
+      "label": "Exact product moves down",
+      "query": "(hue2 lighting controller not included)",
+      "query_id": 172,
+      "split": "validation",
+      "product_id": "B07GVHSSWR",
+      "bm25_rank": 1,
+      "reranker_rank": 14,
+      "note": "Known exact product B07GVHSSWR moves from BM25 rank 1 to reranked rank 14, outside the top 10. This is a judged-product regression; other products may be unjudged."
+    }
+  ]
+}
